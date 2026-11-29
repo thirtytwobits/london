@@ -5,7 +5,7 @@ use std::sync::{Arc, Mutex};
 use std::time::UNIX_EPOCH;
 
 use clapham::{Cancellation, Category, ComposedSet, OAuthContext, Outcome, RecordSink, Refusal};
-use clapham_cli::Cli;
+use clapham_cli::RemoteCli;
 use micro::list::LIST_ID;
 use micro::operations::{agent, cli, compose, person, NAME};
 use serde_json::{json, Value};
@@ -85,7 +85,7 @@ impl Ran {
 }
 
 /// Runs the CLI with `args` after its name, reading `stdin`, with output piped.
-async fn run(cli: &Cli, args: &[&str], stdin: &[u8]) -> Ran {
+async fn run(cli: &RemoteCli, args: &[&str], stdin: &[u8]) -> Ran {
     let stdout = Capture::default();
     let mut stderr = Vec::new();
     let code = cli

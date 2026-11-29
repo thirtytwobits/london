@@ -6,19 +6,19 @@ repository = "thirtytwobits/london"
 
 [piece.clerkenwell]
 repository = "thirtytwobits/clerkenwell"
-tag = "v0.17.0"
+tag = "v0.18.0"
 
 [piece.walthamstow]
 repository = "thirtytwobits/walthamstow"
-tag = "v0.14.0"
+tag = "v0.15.0"
 
 [piece.battersea]
 repository = "thirtytwobits/battersea"
-tag = "v0.31.0"
+tag = "v0.32.0"
 
 [piece.clapham]
 repository = "thirtytwobits/clapham"
-tag = "v0.8.0"
+tag = "v0.9.0"
 
 [newsletter]
 ref = "origin/main"
