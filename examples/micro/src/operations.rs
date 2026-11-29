@@ -15,7 +15,7 @@ use clapham::{
     Bounds, ComposeOptions, ComposedSet, Configuration, Contribution, ExecutionMode, Exposure,
     OAuthContext, Refusal,
 };
-use clapham_cli::{Cli, McpBackend};
+use clapham_cli::{Cli, McpBackend, RemoteCli};
 use clapham_mcp_server::Server;
 use clerkenwell_axum::ProjectionServer;
 use clerkenwell_events::{ActorKind, Principal};
@@ -173,7 +173,7 @@ pub fn compose(root: &Path, clock: WallClock) -> Result<ComposedSet, Error> {
 
 /// The CLI over `set`, acting under `grant`. The CLI reaches the set over an in-process MCP
 /// connection, which closes when the CLI is dropped.
-pub async fn cli(set: ComposedSet, grant: OAuthContext) -> Result<Cli, Refusal> {
+pub async fn cli(set: ComposedSet, grant: OAuthContext) -> Result<RemoteCli, Refusal> {
     let server = Server::new(set, grant)?;
     let (client, daemon) = tokio::io::duplex(CONNECTION_BUFFER);
     let (read, write) = tokio::io::split(daemon);
