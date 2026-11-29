@@ -14,7 +14,7 @@ tag = "v0.14.0"
 
 [piece.battersea]
 repository = "thirtytwobits/battersea"
-tag = "v0.30.0"
+tag = "v0.31.0"
 
 [piece.clapham]
 repository = "thirtytwobits/clapham"
