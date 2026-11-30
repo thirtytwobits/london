@@ -1,7 +1,6 @@
 # Walthamstow
 
-[Walthamstow](https://github.com/thirtytwobits/walthamstow) is an engine kernel for products
-built on Clerkenwell: the parts of an engine daemon that do not depend on what the product is.
+Clerkenwell’s optional Walthamstow crates provide a file-backed workspace and an engine daemon.
 
 ## What it owns
 
@@ -9,6 +8,7 @@ built on Clerkenwell: the parts of an engine daemon that do not depend on what t
   durable writes, journals, collaboration storage and the workspace lock.
 - `walthamstow-workspace`: a file-backed workspace of typed collaborative documents:
   directories, document loading, schemas, mounts and publications.
+- `walthamstow-logs`: ordered log documents, blobs and storage adapter conformance.
 - `walthamstow-upgrades`: explicit, journaled and recoverable upgrades of a workspace's
   documents.
 - `walthamstow-ops`: the workspace's status, documents, upgrades and recovery, and the engine's
@@ -20,15 +20,8 @@ built on Clerkenwell: the parts of an engine daemon that do not depend on what t
 - Its own error type, which converts from `KernelError`.
 - Each entity's document format and the upgrades it registers, which `walthamstow-ops` runs.
 
-## Depending on it
+## Release
 
-Crates by tag. Walthamstow builds on Clerkenwell, so an application takes the Clerkenwell
-release that Walthamstow's release names.
-`walthamstow-ops` builds on Clapham, and an application that takes it takes the Clapham release
-Walthamstow's release names; the other crates take no Clapham.
-
-## Its own documentation
-
-- [README](https://github.com/thirtytwobits/walthamstow#readme)
-- [Contributing](https://github.com/thirtytwobits/walthamstow/blob/main/CONTRIBUTING.md)
-- [Changelog](https://github.com/thirtytwobits/walthamstow/blob/main/CHANGELOG.md)
+Take each `walthamstow-*` crate from the same Clerkenwell Git tag as the collaboration crates.
+The filesystem contract covers the workspace lock, durable writes, upgrades and recovery.
+[Filesystem contract](https://github.com/thirtytwobits/clerkenwell/blob/main/docs/filesystem-contract.md) · [Using a release](https://github.com/thirtytwobits/clerkenwell/blob/main/docs/using-a-release.md)

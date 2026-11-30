@@ -9,7 +9,7 @@ no `london` library, crate or package.
 
 ## This repository owns no library
 
-It documents Clerkenwell, Walthamstow, Battersea and Clapham and holds examples that compose
+It documents Clerkenwell, Battersea and Clapham and holds examples that compose
 them. Each piece's internals are documented in its own repository; link to them rather than
 copying them. A defect in a piece is fixed in that piece's repository and reaches this one as a
 release.

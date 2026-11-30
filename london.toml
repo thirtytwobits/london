@@ -6,11 +6,7 @@ repository = "thirtytwobits/london"
 
 [piece.clerkenwell]
 repository = "thirtytwobits/clerkenwell"
-tag = "v0.18.0"
-
-[piece.walthamstow]
-repository = "thirtytwobits/walthamstow"
-tag = "v0.15.0"
+tag = "v0.19.0"
 
 [piece.battersea]
 repository = "thirtytwobits/battersea"
@@ -67,7 +63,7 @@ rules = { "/updates" = "merge-by:package-ecosystem" }
 [[newsletter.section]]
 name = "release-tool"
 kind = "file"
-pieces = ["clerkenwell", "walthamstow", "battersea", "clapham"]
+pieces = ["clerkenwell", "battersea", "clapham"]
 subject = "Update the shared release tool"
 path = "pieces/tools/release.py"
 target = "tools/release.py"
@@ -75,7 +71,7 @@ target = "tools/release.py"
 [[newsletter.section]]
 name = "release-workflow"
 kind = "file"
-pieces = ["clerkenwell", "walthamstow", "battersea", "clapham"]
+pieces = ["clerkenwell", "battersea", "clapham"]
 subject = "Update the shared release workflow"
 path = "pieces/.github/workflows/release.yml"
 target = ".github/workflows/release.yml"
@@ -84,7 +80,7 @@ target = ".github/workflows/release.yml"
 name = "verify-workflow"
 kind = "file"
 render = true
-pieces = ["clerkenwell", "walthamstow", "battersea", "clapham"]
+pieces = ["clerkenwell", "battersea", "clapham"]
 subject = "Update the shared release verification workflow"
 path = "pieces/.github/workflows/verify.yml"
 target = ".github/workflows/verify.yml"
@@ -92,7 +88,7 @@ target = ".github/workflows/verify.yml"
 [[newsletter.section]]
 name = "advisory-policy"
 kind = "file"
-pieces = ["clerkenwell", "walthamstow", "battersea", "clapham"]
+pieces = ["clerkenwell", "battersea", "clapham"]
 subject = "Update the shared advisory policy"
 path = "pieces/deny.toml"
 target = "deny.toml"
@@ -100,7 +96,7 @@ target = "deny.toml"
 [[newsletter.section]]
 name = "dependencies-workflow"
 kind = "file"
-pieces = ["clerkenwell", "walthamstow", "battersea", "clapham"]
+pieces = ["clerkenwell", "battersea", "clapham"]
 subject = "Update the shared dependencies workflow"
 path = "pieces/.github/workflows/dependencies.yml"
 target = ".github/workflows/dependencies.yml"
@@ -109,7 +105,7 @@ target = ".github/workflows/dependencies.yml"
 name = "release-procedure"
 kind = "block"
 render = true
-pieces = ["clerkenwell", "walthamstow", "battersea", "clapham"]
+pieces = ["clerkenwell", "battersea", "clapham"]
 subject = "Update the shared release procedure"
 path = "pieces/RELEASING.md"
 target = "RELEASING.md"
@@ -127,7 +123,7 @@ target = "docs/clerkenwell-schema-types.md"
 name = "using-a-release"
 kind = "block"
 render = true
-pieces = ["clerkenwell", "walthamstow", "battersea", "clapham"]
+pieces = ["clerkenwell", "battersea", "clapham"]
 subject = "Update how to take a release"
 path = "pieces/docs/using-a-release.md"
 target = "docs/using-a-release.md"

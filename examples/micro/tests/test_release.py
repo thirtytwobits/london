@@ -8,7 +8,12 @@ import unittest
 
 
 EXAMPLE = Path(__file__).resolve().parents[1]
-PIECES = ("clerkenwell", "walthamstow", "clapham")
+PIECES = ("clerkenwell", "clapham")
+
+
+def owner(crate):
+    prefix = crate.partition("-")[0]
+    return "clerkenwell" if prefix == "walthamstow" else prefix
 
 
 def piece_sources():
@@ -31,7 +36,7 @@ class ReleaseContract(unittest.TestCase):
         app = next(package for package in metadata["packages"] if package["name"] == "micro")
         taken = set()
         for dependency in app["dependencies"]:
-            piece = dependency["name"].split("-")[0]
+            piece = owner(dependency["name"])
             if piece in sources:
                 with self.subTest(dependency=dependency["name"]):
                     self.assertEqual(dependency["source"], sources[piece])
@@ -44,7 +49,7 @@ class ReleaseContract(unittest.TestCase):
         for package in packages:
             with self.subTest(package=package["name"]):
                 self.assertFalse(package["name"].startswith("battersea"))
-                piece = package["name"].split("-")[0]
+                piece = owner(package["name"])
                 if piece in sources:
                     self.assertTrue(package["source"].startswith(sources[piece] + "#"), package["source"])
 
