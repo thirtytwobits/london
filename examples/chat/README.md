@@ -1,7 +1,7 @@
 # A chatbot
 
 `examples/chat` is a chatbot whose conversations are documents a person and an agent both write.
-It uses each of Clerkenwell, Walthamstow and Battersea for what that piece owns.
+Clerkenwell supplies collaborative documents and the Walthamstow workspace. Battersea runs the flow.
 
 This example is designed and not yet built.
 

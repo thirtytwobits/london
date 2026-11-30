@@ -1,7 +1,7 @@
 # A to-do list the model sorts
 
-`examples/micro` is the smallest application worth building on the London Project: Clerkenwell,
-Walthamstow, Clapham and one local model, with no web client. It shows an agent the system can
+`examples/micro` is the smallest application worth building on the London Project: Clerkenwell with its Walthamstow workspace crates,
+Clapham and one local model, with no web client. It shows an agent the system can
 refuse, writing documents that survive a restart.
 
 This example is designed and partly built. [`todo.projections.json`](todo.projections.json) is
@@ -13,7 +13,7 @@ into one set, and assembles the CLI from it with `clapham-cli`. Regenerate the b
 repository root with the generator installed at the Clerkenwell release `london.toml` names:
 
 ```console
-cargo install clerkenwell-codegen --git https://github.com/thirtytwobits/clerkenwell --tag v0.18.0 --locked
+cargo install clerkenwell-codegen --git https://github.com/thirtytwobits/clerkenwell --tag v0.19.0 --locked
 clerkenwell-codegen --config examples/micro/clerkenwell-codegen.json
 ```
 

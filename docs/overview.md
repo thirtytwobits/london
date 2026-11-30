@@ -17,28 +17,22 @@ agent as a second writer the system can refuse safely, not as a trusted one.
 
 ```mermaid
 flowchart TD
-    app["Application"] --> walthamstow["Walthamstow<br/>engine kernel"]
-    app --> clerkenwell["Clerkenwell<br/>documents people and agents edit"]
+    app["Application"] --> clerkenwell["Clerkenwell<br/>documents people and agents edit"]
     app --> battersea["Battersea<br/>dataflow"]
     app --> clapham["Clapham<br/>operations, CLI and MCP"]
-    walthamstow -- builds on --> clerkenwell
     battersea -- builds on --> clapham
-    clerkenwell -.->|clerkenwell-ops| clapham
-    walthamstow -.->|walthamstow-ops| clapham
+    clerkenwell -.->|clerkenwell-ops, walthamstow-ops| clapham
     clerkenwell -.-> loro["Loro (third party)"]
 ```
 
-Clerkenwell decides what a writer may change. Walthamstow keeps the documents and runs the
-daemon. Battersea decides what the agent does next. Clapham describes each operation once and
-presents the composed set as a CLI and an MCP server. Walthamstow builds on Clerkenwell, and
-Battersea on Clapham. Clerkenwell and Walthamstow contribute their operations through the
-optional `clerkenwell-ops` and `walthamstow-ops`, which build on Clapham. The application joins
-all four.
+Clerkenwell decides what a writer may change. Its optional Walthamstow crates keep documents
+on disk and run the daemon. Battersea decides what the agent does next. Clapham presents the
+operations an application composes as a CLI and an MCP server.
 
 ## Principles
 
 - **Modular.** Each piece is useful alone and released alone. Clapham depends on nothing else
-  in the set, and Clerkenwell depends on it only through the optional `clerkenwell-ops`.
+  in the set, and Clerkenwell depends on it only through its optional operations crates.
 - **The application owns its product.** Prompts, its own operations, assets, entities and
   validators belong to the application, which registers them into the pieces.
 - **Refusals are named.** Every refusal carries a stable code a client can act on.

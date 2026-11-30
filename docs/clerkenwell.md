@@ -13,6 +13,7 @@ authoritative copy of each document; clients edit replicas and send their edits 
   conflict policy, and records the principal that made it.
 - The session protocol clients sync over, with a reference WebSocket server
   (`clerkenwell-axum`).
+- The optional [Walthamstow crates](walthamstow.md) for file-backed workspaces, logs and upgrades.
 - The TypeScript clients `@clerkenwell/client` and `@clerkenwell/react`.
 
 ## What the application supplies
