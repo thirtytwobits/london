@@ -1,8 +1,7 @@
 //! The list's operations, composed into one set and assembled into a CLI.
 //!
-//! The set holds Clerkenwell's document operations and the operations generated from the
-//! definition, which its server runs, and Walthamstow's operations over the workspace. The
-//! process holds the workspace for as long as the set lives.
+//! The set holds Clerkenwell's document and workspace operations and the operations generated
+//! from the definition. The process holds the workspace for as long as the set lives.
 //!
 //! A grant acts as the principal its subject names, of the kind its [`ACTOR_KIND`] claim
 //! names; a grant without one acts as no principal. Every grant reaches the list.
@@ -132,7 +131,7 @@ fn provide(configuration: Configuration, contribution: Contribution) -> Configur
 }
 
 /// The list's operations over the workspace at `root`, which the set holds until it is
-/// dropped. A workspace another engine holds is refused with Walthamstow's `workspace_held`.
+/// dropped. A workspace another engine holds is refused with `workspace_held`.
 /// The store reads the time from `clock`.
 pub fn compose(root: &Path, clock: WallClock) -> Result<ComposedSet, Error> {
     let held = FileLeases::open(root)?;
@@ -148,7 +147,7 @@ pub fn compose(root: &Path, clock: WallClock) -> Result<ComposedSet, Error> {
         [(TODO_LIST_ENTITY, LISTS_DIRECTORY)],
     )?;
     let workspace = FileWorkspace::new(root, &data, DURABILITY)?.directory(TODO_LIST_ENTITY, lists);
-    let walthamstow = WalthamstowOps::new(
+    let workspace_ops = WalthamstowOps::new(
         Lease::daemon(held),
         Arc::new(workspace),
         FileLocalStore::open(&data, DURABILITY)?,
@@ -158,7 +157,7 @@ pub fn compose(root: &Path, clock: WallClock) -> Result<ComposedSet, Error> {
         LISTS_DIRECTORY,
         envelope_format,
     ));
-    configuration = provide(configuration, walthamstow.contribution());
+    configuration = provide(configuration, workspace_ops.contribution());
     for (name, policy) in document_policies(reach) {
         configuration = configuration.register_policy(name, policy);
     }

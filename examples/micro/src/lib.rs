@@ -1,8 +1,7 @@
-//! A to-do list a person and a model both edit, on Clerkenwell, Walthamstow and Clapham.
+//! A to-do list a person and a model both edit, on Clerkenwell and Clapham.
 //!
-//! `list` serves the list from a Clerkenwell store kept in a Walthamstow workspace, and
-//! `operations` composes Clerkenwell's and Walthamstow's operations over it into one set and
-//! assembles the CLI from that set.
+//! `list` serves the list from a Clerkenwell store in a file-backed workspace.
+//! `operations` assembles the Clapham CLI from the document and workspace operations.
 
 pub mod list;
 /// The Rust bindings `clerkenwell-codegen` generates from `todo.projections.json`.

@@ -30,7 +30,6 @@ open questions.
 |---|---|
 | [`docs/overview.md`](docs/overview.md) | the layers, the dependency direction, the principles |
 | [`docs/clerkenwell.md`](docs/clerkenwell.md) | what Clerkenwell owns and what it leaves to the application |
-| [`docs/walthamstow.md`](docs/walthamstow.md) | Clerkenwell’s optional filesystem and workspace crates |
 | [`docs/battersea.md`](docs/battersea.md) | what Battersea owns and what it leaves to the application |
 | [`docs/clapham.md`](docs/clapham.md) | what Clapham owns and what it leaves to the application |
 | [`docs/composing.md`](docs/composing.md) | how an application joins the pieces, seam by seam |

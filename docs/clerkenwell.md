@@ -13,7 +13,7 @@ authoritative copy of each document; clients edit replicas and send their edits 
   conflict policy, and records the principal that made it.
 - The session protocol clients sync over, with a reference WebSocket server
   (`clerkenwell-axum`).
-- The optional [Walthamstow crates](walthamstow.md) for file-backed workspaces, logs and upgrades.
+- Optional crates for file-backed workspaces, logs, upgrades and daemon lifecycle.
 - The TypeScript clients `@clerkenwell/client` and `@clerkenwell/react`.
 
 ## What the application supplies
@@ -21,6 +21,7 @@ authoritative copy of each document; clients edit replicas and send their edits 
 - Its definition and the validation the store runs on every document it accepts.
 - Authentication: each connection becomes a principal of kind `human`, `agent`, `service` or
   `system`.
+- For file-backed workspaces, the workspace root, document formats and registered upgrades.
 
 ## Depending on it
 
@@ -34,5 +35,6 @@ A piece's published JSON Schema stays within the forms Clerkenwell's generator i
 
 - [README](https://github.com/thirtytwobits/clerkenwell#readme), including its terms
 - [Architecture](https://github.com/thirtytwobits/clerkenwell/blob/main/docs/architecture.md)
+- [Filesystem contract](https://github.com/thirtytwobits/clerkenwell/blob/v0.20.0/docs/filesystem-contract.md)
 - [Using a release](https://github.com/thirtytwobits/clerkenwell/blob/main/docs/using-a-release.md)
 - [Changelog](https://github.com/thirtytwobits/clerkenwell/blob/main/CHANGELOG.md)
