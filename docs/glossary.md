@@ -23,10 +23,9 @@ pieces share, and the ones that mean different things in different pieces.
 | Term | Clerkenwell | Battersea | Clapham |
 |---|---|---|---|
 | document | a collaborative document the store holds | a flow document | |
-| event | a document commit announcement or a message on the workspace event bus | a typed execution event from the runtime | |
-| code | a refusal code or a workspace error's reason code | an issue, error or tool code from validation, the runtime or the tool runner | |
+| event | a document commit announcement | a typed execution event from the runtime | |
+| code | a refusal code | an issue, error or tool code from validation, the runtime or the tool runner | |
 | tool | | a record the provider is offered | an operation's MCP form |
 | command | a definition entry | | a CLI subcommand |
-| resource | a file in the workspace | | an MCP resource |
 
 Say which piece a term belongs to wherever the context leaves it open.

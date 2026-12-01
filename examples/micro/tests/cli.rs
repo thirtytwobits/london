@@ -2,25 +2,17 @@
 
 use std::io::{self, Write};
 use std::sync::{Arc, Mutex};
-use std::time::UNIX_EPOCH;
 
 use clapham::{Cancellation, Category, ComposedSet, OAuthContext, Outcome, RecordSink, Refusal};
 use clapham_cli::RemoteCli;
+use clerkenwell_store::{testing::MemoryStorage, PeerKey};
 use micro::list::LIST_ID;
 use micro::operations::{agent, cli, compose, person, NAME};
 use serde_json::{json, Value};
-use walthamstow_kernel::WallClock;
 
-/// A clock that stays at the epoch.
-fn clock() -> WallClock {
-    WallClock::new(|| UNIX_EPOCH)
-}
-
-/// A composed set over a fresh workspace, and the directory that holds it.
-fn workspace() -> (ComposedSet, tempfile::TempDir) {
-    let root = tempfile::tempdir().expect("a workspace directory");
-    let set = compose(root.path(), clock()).expect("the list's operations compose");
-    (set, root)
+fn operations(storage: MemoryStorage) -> ComposedSet {
+    let key = PeerKey::new([7; 32]).expect("a key of 32 bytes");
+    compose(storage, key).expect("the list's operations compose")
 }
 
 async fn call(
@@ -112,7 +104,7 @@ fn the_list() -> Value {
 
 #[tokio::test]
 async fn an_operation_run_through_the_cli_has_the_result_the_composed_set_gives() {
-    let (set, _root) = workspace();
+    let set = operations(MemoryStorage::default());
     result(
         &set,
         person("person"),
@@ -131,7 +123,7 @@ async fn an_operation_run_through_the_cli_has_the_result_the_composed_set_gives(
 
 #[tokio::test]
 async fn the_agent_s_stale_write_through_the_cli_is_refused_with_clerkenwell_s_code() {
-    let (set, _root) = workspace();
+    let set = operations(MemoryStorage::default());
     let added = result(
         &set,
         person("person"),
@@ -195,7 +187,7 @@ async fn the_agent_s_stale_write_through_the_cli_is_refused_with_clerkenwell_s_c
 
 #[tokio::test]
 async fn a_retried_write_is_answered_as_it_was_accepted_and_not_written_twice() {
-    let (set, _root) = workspace();
+    let set = operations(MemoryStorage::default());
     let add =
         |operation_id: &str, text: &str| json!({ "operation_id": operation_id, "text": text });
     let milk = result(
@@ -231,4 +223,22 @@ async fn a_retried_write_is_answered_as_it_was_accepted_and_not_written_twice() 
             { "item_id": bread["result"]["item_id"], "text": "Buy bread", "done": false },
         ])
     );
+}
+
+#[tokio::test]
+async fn composing_again_with_the_same_storage_keeps_the_list() {
+    let storage = MemoryStorage::default();
+    let set = operations(storage.clone());
+    result(
+        &set,
+        person("person"),
+        "todo.item.add",
+        json!({ "operation_id": "add-milk", "text": "Buy milk" }),
+    )
+    .await;
+    drop(set);
+
+    let set = operations(storage);
+    let listed = result(&set, person("person"), "todo.items.list", json!({})).await;
+    assert_eq!(listed["snapshot"]["items"][0]["text"], "Buy milk");
 }

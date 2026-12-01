@@ -6,7 +6,7 @@ documents them as one set and holds examples that use them.
 
 | Piece | Owns |
 |---|---|
-| [Clerkenwell](https://github.com/thirtytwobits/clerkenwell) | documents people and agents both edit: schema, store, conflict policy, principals, sync, file-backed workspaces and upgrades |
+| [Clerkenwell](https://github.com/thirtytwobits/clerkenwell) | documents people and agents both edit: schema, store, conflict policy, principals and sync |
 | [Battersea](https://github.com/thirtytwobits/battersea) | dataflow: flows, runtime, models and providers, tools and MCP, configuration, telemetry |
 | [Clapham](https://github.com/thirtytwobits/clapham) | the operations contract every piece contributes to, and the CLI, MCP server and MCP client an application assembles from it |
 

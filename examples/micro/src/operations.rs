@@ -1,13 +1,12 @@
 //! The list's operations, composed into one set and assembled into a CLI.
 //!
-//! The set holds Clerkenwell's document and workspace operations and the operations generated
-//! from the definition. The process holds the workspace for as long as the set lives.
+//! The set holds Clerkenwell's document operations and the operations generated from the
+//! definition.
 //!
 //! A grant acts as the principal its subject names, of the kind its [`ACTOR_KIND`] claim
 //! names; a grant without one acts as no principal. Every grant reaches the list.
 
 use std::future::{ready, Ready};
-use std::path::Path;
 use std::sync::Arc;
 
 use clapham::{
@@ -19,20 +18,10 @@ use clapham_mcp_server::Server;
 use clerkenwell_axum::ProjectionServer;
 use clerkenwell_events::{ActorKind, Principal};
 use clerkenwell_ops::{document_policies, DocumentScope, Forbidden, Invalid, OperationsHost};
-use clerkenwell_store::ENVELOPE_VERSION;
+use clerkenwell_store::{CollaborationStoragePort, PeerKey};
 use serde_json::Value;
-use walthamstow_kernel::collaboration_storage::declared_envelope_format;
-use walthamstow_kernel::files::open_dir;
-use walthamstow_kernel::leases::FileLeases;
-use walthamstow_kernel::local_store::FileLocalStore;
-use walthamstow_kernel::WallClock;
-use walthamstow_ops::{Entity, FileWorkspace, FormatStatus, Lease, WalthamstowOps};
-use walthamstow_workspace::paths::resolve_directories;
 
-use crate::list::{
-    validate, List, COMMAND_LIMIT, DATA_DIRECTORY, DURABILITY, LISTS_DIRECTORY, PUBLICATION_WINDOW,
-};
-use crate::model::TODO_LIST_ENTITY;
+use crate::list::{validate, List, COMMAND_LIMIT, PUBLICATION_WINDOW};
 
 /// The name the CLI is invoked as.
 pub const NAME: &str = "micro";
@@ -46,14 +35,12 @@ pub const AUDIENCE: &str = "https://lists.example.com";
 /// The claim naming the kind of principal a grant acts as.
 pub const ACTOR_KIND: &str = "actor_kind";
 
-/// The scopes a grant needs to read and edit the list and read the workspace.
+/// The scopes a grant needs to read and edit the list.
 pub const SCOPES: &[&str] = &[
     clerkenwell_ops::DOCUMENTS_READ,
     clerkenwell_ops::DOCUMENTS_WRITE,
     "todo:read",
     "todo:write",
-    walthamstow_ops::operations::WORKSPACE_READ,
-    walthamstow_ops::operations::JOURNALS_READ,
 ];
 
 /// The bytes the in-process connection between the CLI and the composed set buffers.
@@ -99,22 +86,6 @@ fn reach(_auth: OAuthContext, _scope: DocumentScope) -> Ready<Result<(), Forbidd
     ready(Ok(()))
 }
 
-/// Whether a list envelope is in the format this build of Clerkenwell reads.
-fn envelope_format(_path: &str, bytes: &[u8]) -> FormatStatus {
-    match declared_envelope_format(bytes) {
-        Some(format) if format == ENVELOPE_VERSION => FormatStatus::Current,
-        Some(format) if format > ENVELOPE_VERSION => FormatStatus::Newer {
-            format: format.to_string(),
-        },
-        Some(format) => FormatStatus::Unreadable {
-            message: format!("The envelope format {format} is not one this build reads."),
-        },
-        None => FormatStatus::Unreadable {
-            message: "The envelope declares no format.".to_owned(),
-        },
-    }
-}
-
 /// Provides `contribution` and exposes each of its operations.
 fn provide(configuration: Configuration, contribution: Contribution) -> Configuration {
     let source = contribution.namespace.clone();
@@ -130,34 +101,17 @@ fn provide(configuration: Configuration, contribution: Contribution) -> Configur
     configuration
 }
 
-/// The list's operations over the workspace at `root`, which the set holds until it is
-/// dropped. A workspace another engine holds is refused with `workspace_held`.
-/// The store reads the time from `clock`.
-pub fn compose(root: &Path, clock: WallClock) -> Result<ComposedSet, Error> {
-    let held = FileLeases::open(root)?;
-    let data = root.join(DATA_DIRECTORY);
-    let server = ProjectionServer::new(List::open(root, clock)?, PUBLICATION_WINDOW, COMMAND_LIMIT);
+/// The list's operations over the application's storage and peer key.
+pub fn compose(
+    storage: impl CollaborationStoragePort + 'static,
+    key: PeerKey,
+) -> Result<ComposedSet, Error> {
+    let server =
+        ProjectionServer::new(List::open(storage, key)?, PUBLICATION_WINDOW, COMMAND_LIMIT);
     let mut configuration = Configuration::new(ISSUER, AUDIENCE);
     for contribution in clerkenwell_ops::contribute(server, Arc::new(ListOperations))? {
         configuration = provide(configuration, contribution);
     }
-    let [lists] = resolve_directories(
-        DURABILITY,
-        &open_dir(root)?,
-        [(TODO_LIST_ENTITY, LISTS_DIRECTORY)],
-    )?;
-    let workspace = FileWorkspace::new(root, &data, DURABILITY)?.directory(TODO_LIST_ENTITY, lists);
-    let workspace_ops = WalthamstowOps::new(
-        Lease::daemon(held),
-        Arc::new(workspace),
-        FileLocalStore::open(&data, DURABILITY)?,
-    )
-    .entity(Entity::new(
-        TODO_LIST_ENTITY,
-        LISTS_DIRECTORY,
-        envelope_format,
-    ));
-    configuration = provide(configuration, workspace_ops.contribution());
     for (name, policy) in document_policies(reach) {
         configuration = configuration.register_policy(name, policy);
     }

@@ -8,7 +8,7 @@ supplies and which piece receives it.
 | Documents | a definition of its entities, projections, mutations, commands and conflict policies | Clerkenwell's generator and store |
 | Validation | a validator per entity, run on every accepted document | Clerkenwell's store |
 | Identity | a principal per connection, with its kind | Clerkenwell's store, which attributes and judges each change by it |
-| Storage | a workspace root on disk | Clerkenwell's file-backed workspace and collaboration storage |
+| Storage | an adapter that stores collaborative documents | Clerkenwell's collaboration store |
 | Operations | its own operations, its gate and its identity binding | Clapham's composition and front ends |
 | Agent work | node handlers, prompts and the selection of composed operations the agent may call | Battersea's runtime, model registry and tool registry |
 | Effects | state, effects and durable acceptance, through host interfaces | Battersea's runtime |
