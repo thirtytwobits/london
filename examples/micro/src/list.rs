@@ -1,12 +1,7 @@
-//! The list, kept by a Clerkenwell store in the workspace's files and served from the bindings
-//! generated from `todo.projections.json`.
-//!
-//! The workspace holds one list, [`LIST_ID`]. Its envelopes are kept under [`LISTS_DIRECTORY`]
-//! by Clerkenwell's collaboration storage. The store's audit, the peer key and the engine's
-//! local records are kept under [`DATA_DIRECTORY`].
+//! One list in a Clerkenwell store, served through the bindings generated from
+//! `todo.projections.json`.
 
 use std::num::{NonZeroU32, NonZeroUsize};
-use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -21,14 +16,12 @@ use clerkenwell_session::{
 };
 use clerkenwell_store::{
     CollaborationDocumentEdit, CollaborationDocumentId, CollaborationImportRequest,
-    CollaborationService, CollaborationStores, CommitPolicy, ImportFence, StoreError,
+    CollaborationService, CollaborationStoragePort, CollaborationStores, CommitPolicy, ImportFence,
+    PeerKey, StoreError,
 };
 use serde::de::DeserializeOwned;
 use serde_json::{json, Value};
-use walthamstow_kernel::collaboration_storage::{peer_key, FileCollaborationStorage};
-use walthamstow_kernel::durability::WriteDurability;
-use walthamstow_kernel::hashing::sha256_hex;
-use walthamstow_kernel::WallClock;
+use sha2::{Digest, Sha256};
 
 use crate::model::{
     GeneratedCollaborationEntitySpec, ItemAddParams, ItemCategoriseParams, ItemTickParams,
@@ -44,20 +37,11 @@ use crate::model::{
 /// The list's collaboration plan.
 pub const LIST: &GeneratedCollaborationEntitySpec = &crate::model::TODO_LIST_COLLABORATION_SPEC;
 
-/// The list the workspace holds.
+/// The list the store holds.
 pub const LIST_ID: &str = "list";
 
 /// The store that keeps the list.
 pub const LISTS_STORE: &str = "lists";
-
-/// The directory, relative to the workspace root, that keeps the list's envelopes.
-pub const LISTS_DIRECTORY: &str = "lists";
-
-/// The directory, relative to the workspace root, that keeps the engine's records.
-pub const DATA_DIRECTORY: &str = ".micro";
-
-/// How far each write goes before the store relies on it.
-pub const DURABILITY: WriteDurability = WriteDurability::System;
 
 /// Publications a connection may fall behind before it resynchronises.
 pub const PUBLICATION_WINDOW: NonZeroUsize = match NonZeroUsize::new(64) {
@@ -102,7 +86,7 @@ pub fn validate(list: &Value) -> Result<(), StoreError> {
     }
 }
 
-/// The list kept in a workspace, and the number of each change the store announces.
+/// The list and the number of each change the store announces.
 pub struct List {
     service: CollaborationService,
     authoring: AuthoringStates,
@@ -115,21 +99,12 @@ pub struct List {
 }
 
 impl List {
-    /// The list kept in the workspace at `root`, made empty when the workspace holds none. The
-    /// store reads the time from `clock`.
+    /// Opens the list in the supplied storage, creating an empty list if needed.
     pub fn open(
-        root: &Path,
-        clock: WallClock,
-    ) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
-        let data = root.join(DATA_DIRECTORY);
-        let storage =
-            FileCollaborationStorage::new(&root.join(LISTS_DIRECTORY), DURABILITY, clock)?
-                .with_records_at(&data.join("collaboration"))?;
-        let stores = CollaborationStores::new(
-            GENERATED_COLLABORATION_SPECS,
-            COMMIT_POLICY,
-            peer_key(&data, DURABILITY)?,
-        );
+        storage: impl CollaborationStoragePort + 'static,
+        key: PeerKey,
+    ) -> Result<Self, StoreError> {
+        let stores = CollaborationStores::new(GENERATED_COLLABORATION_SPECS, COMMIT_POLICY, key);
         let service = stores.register(LISTS_STORE, storage)?;
         let modifications = Arc::new(ModificationCounter::default());
         let announcements = Arc::new(AnnouncementFeed::default());
@@ -170,7 +145,7 @@ impl List {
             .ok_or_else(|| {
                 RpcFailure::new(
                     ProjectionErrorCode::InternalError,
-                    "The workspace holds no list.",
+                    "The store holds no list.",
                     None,
                 )
             })?;
@@ -210,7 +185,11 @@ impl List {
     /// Adds an item whose id the write's operation id names, so a retry names the same item.
     async fn add(&self, principal: &Principal, params: Value) -> Result<ItemWritten, RpcFailure> {
         let ItemAddParams { operation_id, text } = decode(params)?;
-        let item_id = format!("item-{}", &sha256_hex(operation_id.as_bytes())[..16]);
+        let digest = Sha256::digest(operation_id.as_bytes());
+        let (prefix, _) = digest
+            .split_first_chunk::<8>()
+            .expect("the SHA-256 digest is 32 bytes");
+        let item_id = format!("item-{:016x}", u64::from_be_bytes(*prefix));
         let added = item_id.clone();
         let etag = self
             .write(principal, operation_id, |items| {

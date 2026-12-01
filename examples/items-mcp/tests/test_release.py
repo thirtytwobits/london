@@ -28,13 +28,14 @@ class ReleaseContract(unittest.TestCase):
         for package in packages:
             with self.subTest(package=package["name"]):
                 self.assertFalse(any(
-                    piece in package["name"] for piece in ("clerkenwell", "walthamstow", "battersea")
+                    piece in package["name"] for piece in ("clerkenwell", "battersea")
                 ))
                 resolved = package.get("source")
                 if resolved is None:
                     self.assertEqual(package["name"], "items-mcp")
                 elif resolved.startswith("git+"):
                     self.assertTrue(resolved.startswith(source + "#"), resolved)
+                    self.assertEqual(package["name"].partition("-")[0], "clapham")
 
 
 if __name__ == "__main__":

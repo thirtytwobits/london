@@ -25,9 +25,8 @@ flowchart TD
     clerkenwell -.-> loro["Loro (third party)"]
 ```
 
-Clerkenwell decides what a writer may change. Its optional workspace crates keep documents
-on disk and support the daemon. Battersea decides what the agent does next. Clapham presents the
-operations an application composes as a CLI and an MCP server.
+Clerkenwell decides what a writer may change. Battersea decides what the agent does next.
+Clapham presents the operations an application composes as a CLI and an MCP server.
 
 ## Principles
 

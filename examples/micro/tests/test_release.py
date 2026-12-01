@@ -11,11 +11,6 @@ EXAMPLE = Path(__file__).resolve().parents[1]
 PIECES = ("clerkenwell", "clapham")
 
 
-def owner(crate):
-    prefix = crate.partition("-")[0]
-    return "clerkenwell" if prefix == "walthamstow" else prefix
-
-
 def piece_sources():
     """The git source of each piece's release named in london.toml, by piece."""
     pieces = tomllib.loads((EXAMPLE.parents[1] / "london.toml").read_text())["piece"]
@@ -36,22 +31,26 @@ class ReleaseContract(unittest.TestCase):
         app = next(package for package in metadata["packages"] if package["name"] == "micro")
         taken = set()
         for dependency in app["dependencies"]:
-            piece = owner(dependency["name"])
+            piece = dependency["name"].partition("-")[0]
             if piece in sources:
                 with self.subTest(dependency=dependency["name"]):
                     self.assertEqual(dependency["source"], sources[piece])
                 taken.add(piece)
         self.assertEqual(taken, set(PIECES))
 
-    def test_the_lockfile_resolves_every_piece_to_its_release_and_leaves_out_battersea(self):
+    def test_the_lockfile_resolves_only_clerkenwell_and_clapham_crates_from_their_tags(self):
         sources = piece_sources()
         packages = tomllib.loads((EXAMPLE / "Cargo.lock").read_text())["package"]
         for package in packages:
             with self.subTest(package=package["name"]):
-                self.assertFalse(package["name"].startswith("battersea"))
-                piece = owner(package["name"])
-                if piece in sources:
-                    self.assertTrue(package["source"].startswith(sources[piece] + "#"), package["source"])
+                source = package.get("source", "")
+                piece = package["name"].partition("-")[0]
+                if piece in sources or source.startswith("git+"):
+                    self.assertIn(piece, sources)
+                    self.assertTrue(source.startswith(sources[piece] + "#"), source)
+                elif not source:
+                    self.assertEqual(package["name"], "micro")
+                self.assertNotEqual(piece, "battersea")
 
     def test_the_workspace_builds_clerkenwell_without_a_patch(self):
         manifest = tomllib.loads((EXAMPLE / "Cargo.toml").read_text())
