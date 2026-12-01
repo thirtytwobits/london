@@ -1,19 +1,18 @@
 # A to-do list the model sorts
 
-`examples/micro` is the smallest application worth building on the London Project: Clerkenwell with its Walthamstow workspace crates,
-Clapham and one local model, with no web client. It shows an agent the system can
-refuse, writing documents that survive a restart.
+`examples/micro` uses Clerkenwell, Clapham and one local model. A person and an agent write to
+the same document, which survives a restart. Clerkenwell judges whether each write is allowed.
 
 This example is designed and partly built. [`todo.projections.json`](todo.projections.json) is
 the document's Clerkenwell definition; `src/model.rs` and `generated/` are what
 `clerkenwell-codegen` makes of it, and a test refuses them when they are stale. `src/list.rs`
-serves the list from a Clerkenwell store kept in a Walthamstow workspace; `src/operations.rs`
-composes Clerkenwell's document and generated operations and Walthamstow's workspace operations
-into one set, and assembles the CLI from it with `clapham-cli`. Regenerate the bindings from the
-repository root with the generator installed at the Clerkenwell release `london.toml` names:
+serves the list from a Clerkenwell store in a file-backed workspace. `src/operations.rs` assembles
+the CLI with `clapham-cli` from Clerkenwell's document, generated and workspace operations.
+Regenerate the bindings from the repository root with the generator installed at the
+Clerkenwell release `london.toml` names:
 
 ```console
-cargo install clerkenwell-codegen --git https://github.com/thirtytwobits/clerkenwell --tag v0.19.0 --locked
+cargo install clerkenwell-codegen --git https://github.com/thirtytwobits/clerkenwell --tag v0.20.0 --locked
 clerkenwell-codegen --config examples/micro/clerkenwell-codegen.json
 ```
 
@@ -29,8 +28,8 @@ below preventing it.
 | The model tries to tick or untick an item | Refused, with nobody racing it | Clerkenwell: `immutable` for agents |
 | The model is unsure of an item | No category clears the threshold, so the agent declines and writes nothing | The application, from the readout's probabilities |
 | The model's write is retried | Recorded as a duplicate, not written twice | Clerkenwell: client-minted operation id |
-| The person stops and restarts the program | The list is still there, read back from files | Walthamstow: workspace, durable writes, journal |
-| A second copy opens the same workspace | Refused | Walthamstow: workspace lock |
+| The person stops and restarts the program | The list is read back from files | Clerkenwell's file-backed workspace |
+| A second copy opens the same workspace | Refused | Clerkenwell's workspace lock |
 | The model's stale write arrives through the CLI | Refused with Clerkenwell's code unchanged; the CLI exits with the `conflict` code | Clapham: composed set, CLI |
 
 ## The document

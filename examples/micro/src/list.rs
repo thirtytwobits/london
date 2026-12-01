@@ -2,7 +2,7 @@
 //! generated from `todo.projections.json`.
 //!
 //! The workspace holds one list, [`LIST_ID`]. Its envelopes are kept under [`LISTS_DIRECTORY`]
-//! by Walthamstow's collaboration storage; the store's audit, the peer key and the engine's
+//! by Clerkenwell's collaboration storage. The store's audit, the peer key and the engine's
 //! local records are kept under [`DATA_DIRECTORY`].
 
 use std::num::{NonZeroU32, NonZeroUsize};

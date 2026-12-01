@@ -1,7 +1,7 @@
 # A chatbot
 
 `examples/chat` is a chatbot whose conversations are documents a person and an agent both write.
-Clerkenwell supplies collaborative documents and the Walthamstow workspace. Battersea runs the flow.
+Clerkenwell supplies collaborative documents and a file-backed workspace. Battersea runs the flow.
 
 This example is designed and not yet built.
 
@@ -11,12 +11,12 @@ This example is designed and not yet built.
 sequenceDiagram
     participant Client as Web client
     participant C as Clerkenwell
-    participant W as Walthamstow
+    participant A as Application
     participant B as Battersea
     participant P as Model provider
     Client->>C: 1. send_message, as the human principal
-    C->>W: 2. accepted document written; event published
-    W->>B: 3. event starts an activation of flows/chat.flow
+    C->>A: 2. notify the application after saving the document
+    A->>B: 3. start an activation of flows/chat.flow
     B->>P: 4. prompt, provider loop, tool calls
     P-->>B: reply
     B->>C: 5. reply written as the agent principal, fenced on what the flow read
@@ -65,7 +65,7 @@ bring a server that would own routes and data beside it.
 ## Layout
 
 ```
-server/       Rust: one binary composing the three crates
+server/       Rust: one binary composing Clerkenwell and Battersea
 web/          Vite + React client
 definition/   the Clerkenwell definition of a conversation
 flows/        the Battersea flow that answers a message
@@ -75,8 +75,7 @@ workspace/    a seed workspace the server copies on first run
 ## Open questions
 
 - Should the client show the flow read-only through `@battersea/editor`?
-- Which one tool does the agent get? A workspace search over earlier conversations exercises
-  Walthamstow; a clock is simpler.
+- Should the tool search earlier conversations in the workspace or return the time?
 - Should a message's text be streamed into the document as the model answers, or written once
   complete? Streaming shows Clerkenwell's merge policy live but makes the end-to-end test harder
   to keep deterministic.

@@ -544,12 +544,13 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-axum"
-version = "0.19.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.19.0#f70eb538bbc51e7dc2b38a5635d7d52d6a2f443b"
+version = "0.20.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.20.0#8923818d34cc5438096bf12b44b5390e59fc0ac8"
 dependencies = [
  "axum",
  "clerkenwell-events",
  "clerkenwell-session",
+ "clerkenwell-store",
  "futures-util",
  "schemars",
  "serde",
@@ -559,8 +560,8 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-codegen"
-version = "0.19.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.19.0#f70eb538bbc51e7dc2b38a5635d7d52d6a2f443b"
+version = "0.20.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.20.0#8923818d34cc5438096bf12b44b5390e59fc0ac8"
 dependencies = [
  "clap",
  "icu_collator",
@@ -573,10 +574,11 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-doc"
-version = "0.19.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.19.0#f70eb538bbc51e7dc2b38a5635d7d52d6a2f443b"
+version = "0.20.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.20.0#8923818d34cc5438096bf12b44b5390e59fc0ac8"
 dependencies = [
  "base64 0.23.1",
+ "clerkenwell-events",
  "clerkenwell-schema",
  "loro",
  "serde_json",
@@ -586,17 +588,18 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-events"
-version = "0.19.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.19.0#f70eb538bbc51e7dc2b38a5635d7d52d6a2f443b"
+version = "0.20.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.20.0#8923818d34cc5438096bf12b44b5390e59fc0ac8"
 dependencies = [
+ "schemars",
  "serde",
  "serde_json",
 ]
 
 [[package]]
 name = "clerkenwell-ops"
-version = "0.19.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.19.0#f70eb538bbc51e7dc2b38a5635d7d52d6a2f443b"
+version = "0.20.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.20.0#8923818d34cc5438096bf12b44b5390e59fc0ac8"
 dependencies = [
  "base64 0.23.1",
  "clapham",
@@ -609,12 +612,13 @@ dependencies = [
  "schemars",
  "serde",
  "serde_json",
+ "tokio",
 ]
 
 [[package]]
 name = "clerkenwell-schema"
-version = "0.19.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.19.0#f70eb538bbc51e7dc2b38a5635d7d52d6a2f443b"
+version = "0.20.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.20.0#8923818d34cc5438096bf12b44b5390e59fc0ac8"
 dependencies = [
  "clerkenwell-events",
  "schemars",
@@ -624,8 +628,8 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-session"
-version = "0.19.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.19.0#f70eb538bbc51e7dc2b38a5635d7d52d6a2f443b"
+version = "0.20.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.20.0#8923818d34cc5438096bf12b44b5390e59fc0ac8"
 dependencies = [
  "clerkenwell-events",
  "clerkenwell-schema",
@@ -638,8 +642,8 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-store"
-version = "0.19.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.19.0#f70eb538bbc51e7dc2b38a5635d7d52d6a2f443b"
+version = "0.20.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.20.0#8923818d34cc5438096bf12b44b5390e59fc0ac8"
 dependencies = [
  "base64 0.23.1",
  "clerkenwell-doc",
@@ -647,9 +651,11 @@ dependencies = [
  "clerkenwell-schema",
  "hmac",
  "jiff",
+ "schemars",
  "serde",
  "serde_json",
  "sha2 0.11.1",
+ "tokio",
  "uuid",
 ]
 
@@ -3754,8 +3760,8 @@ dependencies = [
 
 [[package]]
 name = "walthamstow-kernel"
-version = "0.19.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.19.0#f70eb538bbc51e7dc2b38a5635d7d52d6a2f443b"
+version = "0.20.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.20.0#8923818d34cc5438096bf12b44b5390e59fc0ac8"
 dependencies = [
  "anyhow",
  "cap-fs-ext",
@@ -3778,8 +3784,8 @@ dependencies = [
 
 [[package]]
 name = "walthamstow-ops"
-version = "0.19.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.19.0#f70eb538bbc51e7dc2b38a5635d7d52d6a2f443b"
+version = "0.20.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.20.0#8923818d34cc5438096bf12b44b5390e59fc0ac8"
 dependencies = [
  "anyhow",
  "cap-std",
@@ -3796,8 +3802,8 @@ dependencies = [
 
 [[package]]
 name = "walthamstow-upgrades"
-version = "0.19.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.19.0#f70eb538bbc51e7dc2b38a5635d7d52d6a2f443b"
+version = "0.20.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.20.0#8923818d34cc5438096bf12b44b5390e59fc0ac8"
 dependencies = [
  "anyhow",
  "cap-fs-ext",
@@ -3809,8 +3815,8 @@ dependencies = [
 
 [[package]]
 name = "walthamstow-workspace"
-version = "0.19.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.19.0#f70eb538bbc51e7dc2b38a5635d7d52d6a2f443b"
+version = "0.20.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.20.0#8923818d34cc5438096bf12b44b5390e59fc0ac8"
 dependencies = [
  "anyhow",
  "cap-fs-ext",

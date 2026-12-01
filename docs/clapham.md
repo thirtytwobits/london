@@ -27,9 +27,9 @@ It depends on nothing else in the London Project.
 
 ## Depending on it
 
-Crates by tag. Every Clapham library requires Rust 1.95. Battersea, `clerkenwell-ops` and
-`walthamstow-ops` each name the Clapham release they build on, so an application takes that
-release.
+Crates by tag. Every Clapham library requires Rust 1.95. Battersea and Clerkenwell each name
+the Clapham release their operations crates build on. Take that release when composing their
+operations.
 
 ## Its own documentation
 

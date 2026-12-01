@@ -21,12 +21,12 @@ flowchart TD
     app --> battersea["Battersea<br/>dataflow"]
     app --> clapham["Clapham<br/>operations, CLI and MCP"]
     battersea -- builds on --> clapham
-    clerkenwell -.->|clerkenwell-ops, walthamstow-ops| clapham
+    clerkenwell -.->|optional operations| clapham
     clerkenwell -.-> loro["Loro (third party)"]
 ```
 
-Clerkenwell decides what a writer may change. Its optional Walthamstow crates keep documents
-on disk and run the daemon. Battersea decides what the agent does next. Clapham presents the
+Clerkenwell decides what a writer may change. Its optional workspace crates keep documents
+on disk and support the daemon. Battersea decides what the agent does next. Clapham presents the
 operations an application composes as a CLI and an MCP server.
 
 ## Principles
