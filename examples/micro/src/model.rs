@@ -12,7 +12,8 @@ pub use clerkenwell_schema::{
     GeneratedCollaborationValueCodec, GeneratedCommandSpec, GeneratedEntityAuthoringSpec,
     GeneratedMaterializationPlan, GeneratedMutationSpec, GeneratedProjectionSpec,
     GeneratedRemoveMode, GeneratedSnapshotMode, GeneratedTransportValue, GeneratedWriterConflict,
-    OtherMembers, RecordConstraints, RecordMembers, SchemaConstraint, SchemaConstraintValue,
+    GeneratedWriterPolicy, OtherMembers, RecordConstraints, RecordMembers, SchemaConstraint,
+    SchemaConstraintValue,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::Value as JsonValue;
@@ -538,7 +539,7 @@ pub static TODO_LIST_COLLABORATION_FIELDS: &[GeneratedCollaborationFieldSpec] = 
         conflict: GeneratedCollaborationConflict::LastWriterWins,
         writers: &[GeneratedWriterConflict {
             kind: ActorKind::Agent,
-            conflict: GeneratedCollaborationConflict::Immutable,
+            conflict: GeneratedWriterPolicy::Conflict(GeneratedCollaborationConflict::Immutable),
         }],
     },
     GeneratedCollaborationFieldSpec {
@@ -561,7 +562,7 @@ pub static TODO_LIST_COLLABORATION_FIELDS: &[GeneratedCollaborationFieldSpec] = 
         conflict: GeneratedCollaborationConflict::LastWriterWins,
         writers: &[GeneratedWriterConflict {
             kind: ActorKind::Agent,
-            conflict: GeneratedCollaborationConflict::Explicit,
+            conflict: GeneratedWriterPolicy::Conflict(GeneratedCollaborationConflict::Explicit),
         }],
     },
 ];
