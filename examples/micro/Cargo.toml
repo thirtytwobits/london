@@ -10,12 +10,12 @@ license = "MIT"
 clapham = { git = "https://github.com/thirtytwobits/clapham", tag = "v0.11.0" }
 clapham-cli = { git = "https://github.com/thirtytwobits/clapham", tag = "v0.11.0" }
 clapham-mcp-server = { git = "https://github.com/thirtytwobits/clapham", tag = "v0.11.0" }
-clerkenwell-axum = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.26.0" }
-clerkenwell-events = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.26.0" }
-clerkenwell-ops = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.26.0" }
-clerkenwell-schema = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.26.0" }
-clerkenwell-session = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.26.0" }
-clerkenwell-store = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.26.0" }
+clerkenwell-axum = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.27.0" }
+clerkenwell-events = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.27.0" }
+clerkenwell-ops = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.27.0" }
+clerkenwell-schema = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.27.0" }
+clerkenwell-session = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.27.0" }
+clerkenwell-store = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.27.0" }
 schemars = "1.2.3"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.145"
@@ -23,8 +23,8 @@ sha2 = "0.11.0"
 tokio = { version = "1.54.1", features = ["io-util", "rt"] }
 
 [dev-dependencies]
-clerkenwell-codegen = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.26.0" }
-clerkenwell-store = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.26.0", features = ["testing"] }
+clerkenwell-codegen = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.27.0" }
+clerkenwell-store = { git = "https://github.com/thirtytwobits/clerkenwell", tag = "v0.27.0", features = ["testing"] }
 tokio = { version = "1.54.1", features = ["macros"] }
 
 [lints.rust]
