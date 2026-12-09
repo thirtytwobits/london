@@ -57,17 +57,20 @@ export type ItemsListPatch = {
 };
 
 export type ItemAddParams = {
+  /** Names the write: a retry under it is answered with the result the write was accepted with. */
   "operation_id": string;
   "text": string;
 };
 
 export type ItemTickParams = {
+  /** Names the write: a retry under it is answered with the result the write was accepted with. */
   "operation_id": string;
   "item_id": string;
   "done": boolean;
 };
 
 export type ItemCategoriseParams = {
+  /** Names the write: a retry under it is answered with the result the write was accepted with. */
   "operation_id": string;
   "item_id": string;
   "category"?: Category;
@@ -84,7 +87,9 @@ export type ReplicaUpdateParams = {
   "exchange_mode": CollaborationExchangeMode;
   "base_frontier_base64"?: string;
   "update_base64": string;
+  /** The nonce of every peer block the update's operations are written under. */
   "peer_nonces": string[];
+  /** Why the writer made the change. */
   "intent"?: string;
 };
 
@@ -95,7 +100,9 @@ export type ReplicaUpdateResult = {
   "missing_update_base64": string;
 };
 
+/** Names the TodoList document an authoring state follows. */
 export type TodoListAuthoringParams = {
+  /** The id of the TodoList. */
   "list_id": string;
 };
 
