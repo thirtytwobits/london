@@ -411,8 +411,8 @@ checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
 
 [[package]]
 name = "clapham"
-version = "0.10.1"
-source = "git+https://github.com/thirtytwobits/clapham?tag=v0.10.1#9aac244b383b065574a7eca555035ae2d41bd581"
+version = "0.11.0"
+source = "git+https://github.com/thirtytwobits/clapham?tag=v0.11.0#077d30b2b71e4972a100e8dc1e9552f11145b000"
 dependencies = [
  "base16ct",
  "futures-util",
@@ -426,8 +426,8 @@ dependencies = [
 
 [[package]]
 name = "clapham-cli"
-version = "0.10.1"
-source = "git+https://github.com/thirtytwobits/clapham?tag=v0.10.1#9aac244b383b065574a7eca555035ae2d41bd581"
+version = "0.11.0"
+source = "git+https://github.com/thirtytwobits/clapham?tag=v0.11.0#077d30b2b71e4972a100e8dc1e9552f11145b000"
 dependencies = [
  "clap",
  "clap_complete",
@@ -444,8 +444,8 @@ dependencies = [
 
 [[package]]
 name = "clapham-mcp-client"
-version = "0.10.1"
-source = "git+https://github.com/thirtytwobits/clapham?tag=v0.10.1#9aac244b383b065574a7eca555035ae2d41bd581"
+version = "0.11.0"
+source = "git+https://github.com/thirtytwobits/clapham?tag=v0.11.0#077d30b2b71e4972a100e8dc1e9552f11145b000"
 dependencies = [
  "base16ct",
  "bytes",
@@ -467,8 +467,8 @@ dependencies = [
 
 [[package]]
 name = "clapham-mcp-server"
-version = "0.10.1"
-source = "git+https://github.com/thirtytwobits/clapham?tag=v0.10.1#9aac244b383b065574a7eca555035ae2d41bd581"
+version = "0.11.0"
+source = "git+https://github.com/thirtytwobits/clapham?tag=v0.11.0#077d30b2b71e4972a100e8dc1e9552f11145b000"
 dependencies = [
  "axum",
  "bytes",
@@ -491,8 +491,8 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-axum"
-version = "0.25.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.25.0#6b8f2837a0503c4ce1c9de8b7b6d608956bc0eba"
+version = "0.26.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.26.0#19f0376688f3df93360be5de133dfe39861565ad"
 dependencies = [
  "axum",
  "clerkenwell-events",
@@ -507,8 +507,8 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-codegen"
-version = "0.25.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.25.0#6b8f2837a0503c4ce1c9de8b7b6d608956bc0eba"
+version = "0.26.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.26.0#19f0376688f3df93360be5de133dfe39861565ad"
 dependencies = [
  "clap",
  "icu_collator",
@@ -521,8 +521,8 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-doc"
-version = "0.25.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.25.0#6b8f2837a0503c4ce1c9de8b7b6d608956bc0eba"
+version = "0.26.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.26.0#19f0376688f3df93360be5de133dfe39861565ad"
 dependencies = [
  "base64 0.23.1",
  "clerkenwell-events",
@@ -542,8 +542,8 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-events"
-version = "0.25.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.25.0#6b8f2837a0503c4ce1c9de8b7b6d608956bc0eba"
+version = "0.26.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.26.0#19f0376688f3df93360be5de133dfe39861565ad"
 dependencies = [
  "schemars",
  "serde",
@@ -552,8 +552,8 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-ops"
-version = "0.25.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.25.0#6b8f2837a0503c4ce1c9de8b7b6d608956bc0eba"
+version = "0.26.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.26.0#19f0376688f3df93360be5de133dfe39861565ad"
 dependencies = [
  "base64 0.23.1",
  "clapham",
@@ -571,8 +571,8 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-schema"
-version = "0.25.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.25.0#6b8f2837a0503c4ce1c9de8b7b6d608956bc0eba"
+version = "0.26.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.26.0#19f0376688f3df93360be5de133dfe39861565ad"
 dependencies = [
  "clerkenwell-events",
  "schemars",
@@ -582,8 +582,8 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-session"
-version = "0.25.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.25.0#6b8f2837a0503c4ce1c9de8b7b6d608956bc0eba"
+version = "0.26.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.26.0#19f0376688f3df93360be5de133dfe39861565ad"
 dependencies = [
  "clerkenwell-events",
  "clerkenwell-schema",
@@ -596,8 +596,8 @@ dependencies = [
 
 [[package]]
 name = "clerkenwell-store"
-version = "0.25.0"
-source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.25.0#6b8f2837a0503c4ce1c9de8b7b6d608956bc0eba"
+version = "0.26.0"
+source = "git+https://github.com/thirtytwobits/clerkenwell?tag=v0.26.0#19f0376688f3df93360be5de133dfe39861565ad"
 dependencies = [
  "base64 0.23.1",
  "clerkenwell-doc",

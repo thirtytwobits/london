@@ -13,7 +13,7 @@ Regenerate the bindings from the repository root with the generator installed at
 Clerkenwell release `london.toml` names:
 
 ```console
-cargo install clerkenwell-codegen --git https://github.com/thirtytwobits/clerkenwell --tag v0.25.0 --locked
+cargo install clerkenwell-codegen --git https://github.com/thirtytwobits/clerkenwell --tag v0.26.0 --locked
 clerkenwell-codegen --config examples/micro/clerkenwell-codegen.json
 ```
 
