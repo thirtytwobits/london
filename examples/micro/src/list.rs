@@ -15,9 +15,9 @@ use clerkenwell_session::{
     ProjectionSubscription,
 };
 use clerkenwell_store::{
-    CollaborationDocumentEdit, CollaborationDocumentId, CollaborationImportRequest,
-    CollaborationService, CollaborationStoragePort, CollaborationStores, CommitPolicy, ImportFence,
-    PeerKey, StoreError,
+    CollaborationCandidate, CollaborationDocumentEdit, CollaborationDocumentId,
+    CollaborationImportRequest, CollaborationService, CollaborationStoragePort,
+    CollaborationStores, CommitPolicy, ImportFence, PeerKey, StoreError,
 };
 use serde::de::DeserializeOwned;
 use serde_json::{json, Value};
@@ -74,8 +74,8 @@ static REGISTRY: ProjectionRegistry = ProjectionRegistry::new(
 );
 
 /// Refuses a list whose items the definition does not describe, or an item without text.
-pub fn validate(list: &Value) -> Result<(), StoreError> {
-    let items: Vec<TodoItem> = serde_json::from_value(list["items"].clone())
+pub fn validate(candidate: &CollaborationCandidate<'_>) -> Result<(), StoreError> {
+    let items: Vec<TodoItem> = serde_json::from_value(candidate.document["items"].clone())
         .map_err(|error| StoreError::invalid_request(error.to_string()))?;
     match items.iter().find(|item| item.text.is_empty()) {
         Some(item) => Err(StoreError::invalid_request(format!(
