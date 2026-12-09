@@ -33,10 +33,10 @@ operations.
 
 ## Its own documentation
 
-- [README](https://github.com/thirtytwobits/clapham/blob/v0.10.1/README.md)
-- [Operation contract](https://github.com/thirtytwobits/clapham/blob/v0.10.1/docs/contract.md)
-- [Composing an application](https://github.com/thirtytwobits/clapham/blob/v0.10.1/docs/composing.md)
-- [MCP](https://github.com/thirtytwobits/clapham/blob/v0.10.1/docs/mcp.md)
-- [Conformance](https://github.com/thirtytwobits/clapham/blob/v0.10.1/docs/conformance.md)
-- [API reference](https://thirtytwobits.github.io/clapham/v0.10.1/)
-- [Changelog](https://github.com/thirtytwobits/clapham/blob/v0.10.1/CHANGELOG.md)
+- [README](https://github.com/thirtytwobits/clapham/blob/v0.11.0/README.md)
+- [Operation contract](https://github.com/thirtytwobits/clapham/blob/v0.11.0/docs/contract.md)
+- [Composing an application](https://github.com/thirtytwobits/clapham/blob/v0.11.0/docs/composing.md)
+- [MCP](https://github.com/thirtytwobits/clapham/blob/v0.11.0/docs/mcp.md)
+- [Conformance](https://github.com/thirtytwobits/clapham/blob/v0.11.0/docs/conformance.md)
+- [API reference](https://thirtytwobits.github.io/clapham/v0.11.0/)
+- [Changelog](https://github.com/thirtytwobits/clapham/blob/v0.11.0/CHANGELOG.md)
