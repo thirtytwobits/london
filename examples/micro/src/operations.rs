@@ -18,7 +18,7 @@ use clapham_mcp_server::Server;
 use clerkenwell_axum::ProjectionServer;
 use clerkenwell_events::{ActorKind, Principal};
 use clerkenwell_ops::{document_policies, DocumentScope, Forbidden, Invalid, OperationsHost};
-use clerkenwell_store::{CollaborationStoragePort, PeerKey};
+use clerkenwell_store::{CollaborationCandidate, CollaborationStoragePort, PeerKey};
 use serde_json::Value;
 
 use crate::list::{validate, List, COMMAND_LIMIT, PUBLICATION_WINDOW};
@@ -76,8 +76,12 @@ impl OperationsHost for ListOperations {
         Some(Principal::new(auth.subject(), kind))
     }
 
-    fn validate(&self, _entity: &str, document: &Value) -> Result<(), Invalid> {
-        validate(document).map_err(|error| Invalid::new(error.message))
+    fn validate(
+        &self,
+        _scope: &DocumentScope,
+        candidate: &CollaborationCandidate<'_>,
+    ) -> Result<(), Invalid> {
+        validate(candidate).map_err(|error| Invalid::new(error.message))
     }
 }
 
