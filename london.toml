@@ -6,7 +6,7 @@ repository = "thirtytwobits/london"
 
 [piece.clerkenwell]
 repository = "thirtytwobits/clerkenwell"
-tag = "v0.23.0"
+tag = "v0.24.0"
 
 [piece.battersea]
 repository = "thirtytwobits/battersea"
