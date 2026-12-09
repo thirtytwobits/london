@@ -73,6 +73,7 @@ pub struct ItemsListPatch {
 #[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub struct ItemAddParams {
+    /// Names the write: a retry under it is answered with the result the write was accepted with.
     #[schemars(transform = SchemaConstraint::new("", "minLength", SchemaConstraintValue::Integer(1)))]
     pub operation_id: String,
     #[schemars(transform = SchemaConstraint::new("", "minLength", SchemaConstraintValue::Integer(1)))]
@@ -82,6 +83,7 @@ pub struct ItemAddParams {
 #[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub struct ItemTickParams {
+    /// Names the write: a retry under it is answered with the result the write was accepted with.
     #[schemars(transform = SchemaConstraint::new("", "minLength", SchemaConstraintValue::Integer(1)))]
     pub operation_id: String,
     pub item_id: String,
@@ -91,6 +93,7 @@ pub struct ItemTickParams {
 #[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub struct ItemCategoriseParams {
+    /// Names the write: a retry under it is answered with the result the write was accepted with.
     #[schemars(transform = SchemaConstraint::new("", "minLength", SchemaConstraintValue::Integer(1)))]
     pub operation_id: String,
     pub item_id: String,
@@ -116,7 +119,9 @@ pub struct ReplicaUpdateParams {
     pub base_frontier_base64: Option<String>,
     #[schemars(transform = SchemaConstraint::new("", "minLength", SchemaConstraintValue::Integer(1)))]
     pub update_base64: String,
+    /// The nonce of every peer block the update's operations are written under.
     pub peer_nonces: Vec<String>,
+    /// Why the writer made the change.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub intent: Option<String>,
 }
@@ -130,32 +135,46 @@ pub struct ReplicaUpdateResult {
     pub missing_update_base64: String,
 }
 
+/// Names the TodoList document an authoring state follows.
 #[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub struct TodoListAuthoringParams {
+    /// The id of the TodoList.
     pub list_id: String,
 }
 
+/// The definition's namespace.
 pub const NAMESPACE: &str = "todo";
 
+/// The name of the `TodoList` entity.
 pub const TODO_LIST_ENTITY: &str = "TodoList";
 
+/// The name of the `items.list` projection.
 pub const ITEMS_LIST_PROJECTION: &str = "items.list";
+/// The name of the `lists.authoringState` projection.
 pub const LISTS_AUTHORING_STATE_PROJECTION: &str = "lists.authoringState";
 
+/// The name of the `item.add` mutation.
 pub const ITEM_ADD_MUTATION: &str = "item.add";
+/// The name of the `item.tick` mutation.
 pub const ITEM_TICK_MUTATION: &str = "item.tick";
+/// The name of the `item.categorise` mutation.
 pub const ITEM_CATEGORISE_MUTATION: &str = "item.categorise";
+/// The name of the `list.importUpdate` mutation.
 pub const LIST_IMPORT_UPDATE_MUTATION: &str = "list.importUpdate";
 
+/// A projection the definition declares.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ProjectionName {
+    /// The `items.list` projection.
     ItemsList,
+    /// The `lists.authoringState` projection.
     ListsAuthoringState,
 }
 
 #[rustfmt::skip]
 impl ProjectionName {
+    /// The projection's name.
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::ItemsList => {
@@ -167,6 +186,7 @@ impl ProjectionName {
         }
     }
 
+    /// The projection `value` names, when it names one.
     pub fn parse(value: &str) -> Option<Self> {
         match value {
             ITEMS_LIST_PROJECTION => {
@@ -180,16 +200,22 @@ impl ProjectionName {
     }
 }
 
+/// A mutation the definition declares.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum MutationName {
+    /// The `item.add` mutation.
     ItemAdd,
+    /// The `item.tick` mutation.
     ItemTick,
+    /// The `item.categorise` mutation.
     ItemCategorise,
+    /// The `list.importUpdate` mutation.
     ListImportUpdate,
 }
 
 #[rustfmt::skip]
 impl MutationName {
+    /// The mutation's name.
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::ItemAdd => {
@@ -207,6 +233,7 @@ impl MutationName {
         }
     }
 
+    /// The mutation `value` names, when it names one.
     pub fn parse(value: &str) -> Option<Self> {
         match value {
             ITEM_ADD_MUTATION => {
@@ -226,35 +253,45 @@ impl MutationName {
     }
 }
 
+/// A command the definition declares.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum CommandName {}
 
 impl CommandName {
+    /// The command's name.
     pub const fn as_str(self) -> &'static str {
         match self {}
     }
 
+    /// The command `value` names, when it names one.
     pub fn parse(_value: &str) -> Option<Self> {
         None
     }
 }
 
+/// The name of every entity, in the definition's order.
 pub const ENTITY_NAMES: &[&str] = &["TodoList"];
+/// The name of every projection, in the definition's order.
 pub const PROJECTION_NAMES: &[&str] = &["items.list", "lists.authoringState"];
+/// The name of every mutation, in the definition's order.
 pub const MUTATION_NAMES: &[&str] = &[
     "item.add",
     "item.tick",
     "item.categorise",
     "list.importUpdate",
 ];
+/// The name of every command, in the definition's order.
 pub const COMMAND_NAMES: &[&str] = &[];
 
+/// A projection's snapshot, tagged with the projection's name.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(tag = "projection", content = "value", deny_unknown_fields)]
 #[allow(clippy::large_enum_variant)]
 pub enum ProjectionTransportSnapshot {
+    /// The snapshot of `items.list`.
     #[serde(rename = "items.list")]
     ItemsList(ItemsListSnapshot),
+    /// The snapshot of `lists.authoringState`.
     #[serde(rename = "lists.authoringState")]
     ListsAuthoringState(AuthoringState),
 }
@@ -268,31 +305,40 @@ impl GeneratedTransportValue for ProjectionTransportSnapshot {
     }
 }
 
+/// A projection's patch, tagged with the projection's name.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(tag = "projection", content = "value", deny_unknown_fields)]
 #[allow(clippy::large_enum_variant)]
 pub enum ProjectionTransportPatch {
+    /// The patch of `items.list`.
     #[serde(rename = "items.list")]
     ItemsList(ItemsListPatch),
+    /// The patch of `lists.authoringState`.
     #[serde(rename = "lists.authoringState")]
     ListsAuthoringState(AuthoringStatePatch),
 }
 
+/// A mutation's result, tagged with the mutation's name.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(tag = "mutation", content = "value", deny_unknown_fields)]
 #[allow(clippy::large_enum_variant)]
 pub enum ProjectionTransportMutationResult {
+    /// The result of `item.add`.
     #[serde(rename = "item.add")]
     ItemAdd(ItemWritten),
+    /// The result of `item.tick`.
     #[serde(rename = "item.tick")]
     ItemTick(ItemWritten),
+    /// The result of `item.categorise`.
     #[serde(rename = "item.categorise")]
     ItemCategorise(ItemWritten),
+    /// The result of `list.importUpdate`.
     #[serde(rename = "list.importUpdate")]
     ListImportUpdate(ReplicaUpdateResult),
 }
 
 impl ProjectionTransportMutationResult {
+    /// The mutation the result answers.
     pub const fn mutation_name(&self) -> MutationName {
         match self {
             Self::ItemAdd(_) => MutationName::ItemAdd,
@@ -314,12 +360,14 @@ impl GeneratedTransportValue for ProjectionTransportMutationResult {
     }
 }
 
+/// A command's result, tagged with the command's name.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(tag = "command", content = "value", deny_unknown_fields)]
 #[allow(clippy::large_enum_variant)]
 pub enum ProjectionTransportCommandResult {}
 
 impl ProjectionTransportCommandResult {
+    /// The command the result answers.
     pub const fn command_name(&self) -> CommandName {
         match *self {}
     }
@@ -331,20 +379,33 @@ impl GeneratedTransportValue for ProjectionTransportCommandResult {
     }
 }
 
+/// The JSON Schema of the `items.list` projection's parameters.
 pub const ITEMS_LIST_PROJECTION_PARAMS_SCHEMA: &str =
     r#"{"type":"object","additionalProperties":false,"properties":{}}"#;
+/// The JSON Schema of the `items.list` projection's snapshot.
 pub const ITEMS_LIST_PROJECTION_SNAPSHOT_SCHEMA: &str = r##"{"type":"object","additionalProperties":false,"required":["items"],"properties":{"items":{"type":"array","items":{"$ref":"#/$defs/TodoItem"}}},"$defs":{"Category":{"type":"string","enum":["home","work","shopping"]},"TodoItem":{"type":"object","additionalProperties":false,"required":["item_id","text","done"],"properties":{"item_id":{"type":"string"},"text":{"type":"string","minLength":1},"done":{"type":"boolean"},"category":{"$ref":"#/$defs/Category"}}}}}"##;
-pub const LISTS_AUTHORING_STATE_PROJECTION_PARAMS_SCHEMA: &str = r#"{"type":"object","additionalProperties":false,"required":["list_id"],"properties":{"list_id":{"type":"string"}}}"#;
+/// The JSON Schema of the `lists.authoringState` projection's parameters.
+pub const LISTS_AUTHORING_STATE_PROJECTION_PARAMS_SCHEMA: &str = r#"{"type":"object","additionalProperties":false,"description":"Names the TodoList document an authoring state follows.","required":["list_id"],"properties":{"list_id":{"type":"string","description":"The id of the TodoList."}}}"#;
+/// The JSON Schema of the `lists.authoringState` projection's snapshot.
 pub const LISTS_AUTHORING_STATE_PROJECTION_SNAPSHOT_SCHEMA: &str = r##"{"type":"object","additionalProperties":false,"required":["schema_version","accepted_frontier_base64","update_base64","etag","exchange_modes","peer_block","replaces_held"],"properties":{"schema_version":{"type":"integer","minimum":0,"maximum":4294967295,"description":"The layout version the document's operations are written in."},"accepted_frontier_base64":{"type":"string","description":"The frontier of the accepted state this delivery leaves its client holding."},"update_base64":{"type":"string","description":"A shallow snapshot for bootstrap or resync, or the operations after a known frontier."},"etag":{"type":"string","description":"The accepted state's etag."},"exchange_modes":{"type":"array","items":{"$ref":"#/$defs/CollaborationExchangeMode"},"description":"How the store accepts an import of this document."},"peer_block":{"$ref":"#/$defs/AuthoringPeerBlock"},"replaces_held":{"type":"boolean","description":"Whether the client replaces what it holds with this delivery, because what it named holding is not of this document's history."}},"$defs":{"AuthoringPeerBlock":{"type":"object","additionalProperties":false,"required":["nonce","base","index_bits"],"description":"A block of peers allocated to the subscriber: every peer whose bits above the low index_bits are base's. An import names the block by its nonce.","properties":{"nonce":{"type":"string"},"base":{"type":"string","description":"The block's first peer, in decimal."},"index_bits":{"type":"integer","minimum":0,"maximum":4294967295}}},"CollaborationExchangeMode":{"type":"string","enum":["incremental","bootstrap"],"description":"Whether an import creates a document (bootstrap) or edits one (incremental)."}}}"##;
+/// The JSON Schema of the `item.add` mutation's parameters.
 pub const ITEM_ADD_MUTATION_PARAMS_SCHEMA: &str = r#"{"type":"object","additionalProperties":false,"required":["operation_id","text"],"properties":{"operation_id":{"type":"string","minLength":1,"description":"Names the write: a retry under it is answered with the result the write was accepted with."},"text":{"type":"string","minLength":1}}}"#;
+/// The JSON Schema of the `item.add` mutation's result.
 pub const ITEM_ADD_MUTATION_RESULT_SCHEMA: &str = r#"{"type":"object","additionalProperties":false,"required":["item_id","etag"],"properties":{"item_id":{"type":"string"},"etag":{"type":"string"}}}"#;
+/// The JSON Schema of the `item.tick` mutation's parameters.
 pub const ITEM_TICK_MUTATION_PARAMS_SCHEMA: &str = r#"{"type":"object","additionalProperties":false,"required":["operation_id","item_id","done"],"properties":{"operation_id":{"type":"string","minLength":1,"description":"Names the write: a retry under it is answered with the result the write was accepted with."},"item_id":{"type":"string"},"done":{"type":"boolean"}}}"#;
+/// The JSON Schema of the `item.tick` mutation's result.
 pub const ITEM_TICK_MUTATION_RESULT_SCHEMA: &str = r#"{"type":"object","additionalProperties":false,"required":["item_id","etag"],"properties":{"item_id":{"type":"string"},"etag":{"type":"string"}}}"#;
+/// The JSON Schema of the `item.categorise` mutation's parameters.
 pub const ITEM_CATEGORISE_MUTATION_PARAMS_SCHEMA: &str = r##"{"type":"object","additionalProperties":false,"required":["operation_id","item_id"],"properties":{"operation_id":{"type":"string","minLength":1,"description":"Names the write: a retry under it is answered with the result the write was accepted with."},"item_id":{"type":"string"},"category":{"$ref":"#/$defs/Category"}},"$defs":{"Category":{"type":"string","enum":["home","work","shopping"]}}}"##;
+/// The JSON Schema of the `item.categorise` mutation's result.
 pub const ITEM_CATEGORISE_MUTATION_RESULT_SCHEMA: &str = r#"{"type":"object","additionalProperties":false,"required":["item_id","etag"],"properties":{"item_id":{"type":"string"},"etag":{"type":"string"}}}"#;
+/// The JSON Schema of the `list.importUpdate` mutation's parameters.
 pub const LIST_IMPORT_UPDATE_MUTATION_PARAMS_SCHEMA: &str = r##"{"type":"object","additionalProperties":false,"required":["list_id","operation_id","exchange_mode","update_base64","peer_nonces"],"properties":{"list_id":{"type":"string"},"operation_id":{"type":"string","minLength":1},"exchange_mode":{"$ref":"#/$defs/CollaborationExchangeMode"},"base_frontier_base64":{"type":"string"},"update_base64":{"type":"string","minLength":1},"peer_nonces":{"type":"array","description":"The nonce of every peer block the update's operations are written under.","items":{"type":"string"}},"intent":{"type":"string","description":"Why the writer made the change."}},"$defs":{"CollaborationExchangeMode":{"type":"string","enum":["incremental","bootstrap"],"description":"Whether an import creates a document (bootstrap) or edits one (incremental)."}}}"##;
+/// The JSON Schema of the `list.importUpdate` mutation's result.
 pub const LIST_IMPORT_UPDATE_MUTATION_RESULT_SCHEMA: &str = r#"{"type":"object","additionalProperties":false,"required":["list_id","etag","accepted_frontier_base64","missing_update_base64"],"properties":{"list_id":{"type":"string"},"etag":{"type":"string"},"accepted_frontier_base64":{"type":"string"},"missing_update_base64":{"type":"string"}}}"#;
 
+/// Every projection the definition declares.
 pub static GENERATED_PROJECTION_SPECS: &[GeneratedProjectionSpec] = &[
     GeneratedProjectionSpec {
         name: ITEMS_LIST_PROJECTION,
@@ -370,6 +431,7 @@ pub static GENERATED_PROJECTION_SPECS: &[GeneratedProjectionSpec] = &[
     },
 ];
 
+/// Every mutation the definition declares.
 pub static GENERATED_MUTATION_SPECS: &[GeneratedMutationSpec] = &[
     GeneratedMutationSpec {
         name: ITEM_ADD_MUTATION,
@@ -401,8 +463,10 @@ pub static GENERATED_MUTATION_SPECS: &[GeneratedMutationSpec] = &[
     },
 ];
 
+/// Every command the definition declares.
 pub static GENERATED_COMMAND_SPECS: &[GeneratedCommandSpec] = &[];
 
+/// How each entity is authored, and the mutations that touch it.
 pub static GENERATED_ENTITY_AUTHORING_SPECS: &[GeneratedEntityAuthoringSpec] =
     &[GeneratedEntityAuthoringSpec {
         entity: "TodoList",
@@ -416,8 +480,10 @@ pub static GENERATED_ENTITY_AUTHORING_SPECS: &[GeneratedEntityAuthoringSpec] =
         planning_mutations: &[],
     }];
 
+/// The version of the definition's collaboration section.
 pub const COLLABORATION_DEFINITION_VERSION: u32 = 1;
 
+/// The collaborative fields of `TodoList`.
 pub static TODO_LIST_COLLABORATION_FIELDS: &[GeneratedCollaborationFieldSpec] = &[
     GeneratedCollaborationFieldSpec {
         path: "list_id",
@@ -567,6 +633,7 @@ pub static TODO_LIST_COLLABORATION_FIELDS: &[GeneratedCollaborationFieldSpec] = 
     },
 ];
 
+/// The document layout of `TodoList`.
 pub static TODO_LIST_COLLABORATION_SPEC: GeneratedCollaborationEntitySpec =
     GeneratedCollaborationEntitySpec {
         name: "TodoList",
@@ -580,9 +647,11 @@ pub static TODO_LIST_COLLABORATION_SPEC: GeneratedCollaborationEntitySpec =
         fields: TODO_LIST_COLLABORATION_FIELDS,
     };
 
+/// The document layout of every collaborative entity.
 pub static GENERATED_COLLABORATION_SPECS: &[GeneratedCollaborationEntitySpec] =
     &[TODO_LIST_COLLABORATION_SPEC];
 
+/// The document layout of the collaborative entity named `entity`.
 pub fn generated_collaboration_spec(
     entity: &str,
 ) -> Option<&'static GeneratedCollaborationEntitySpec> {

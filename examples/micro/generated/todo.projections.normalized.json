@@ -442,9 +442,11 @@
     },
     {
       "additionalProperties": false,
+      "description": "Names the TodoList document an authoring state follows.",
       "name": "TodoListAuthoringParams",
       "properties": {
         "list_id": {
+          "description": "The id of the TodoList.",
           "type": "string"
         }
       },
